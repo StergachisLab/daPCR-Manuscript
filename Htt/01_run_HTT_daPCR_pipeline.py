@@ -33,6 +33,5 @@ for i in range(len(raw_bams)):
         fw.write('#SBATCH --export=all\n')
         fw.write(f'#SBATCH --output={sname}_STDOUT.txt\n')
         fw.write(f'#SBATCH --error={sname}_STDERR.txt\n\n')
-        fw.write('# Your programs to run.\n')
         fw.write(f"python python_pipeline_v3_HTT_2k.py -b {bam} -t HTT_mouse_striatum_humanized_mm10_region.bed -n {sname} -o data/{sname} -r {REF_FASTA} -i 99.8 -c {nCPU} -m 8 -d 30")
     subprocess.run(f'sbatch {batch_script}', shell=True, check=False, capture_output=False, text=True)
